@@ -1,7 +1,7 @@
 # Build Ship Repeat
 
 Üreten bir topluluk için profil alanları (aylık gelir, aktif proje sayısı,
-yayınlanmış projeler) ve referanslı davet.
+yayınlanmış projeler), referanslı davet ve ürün kanalları.
 
 ## Ne yapar
 
@@ -14,6 +14,28 @@ ile gelir (Tulpar'ın bunu destekleyen sürümlerinde); kişinin yazdığı adre
 Alanları herkes kendi profil ayarlarından doldurur. Boş bırakılan alan hiç
 görünmez, yani kimse gelirini paylaşmak zorunda değil.
 
+## Ürün kanalı
+
+Çalışma alanı yöneticisi bir kanalın ayarlarında **Kanal tipi** olarak
+**Ürün Kanalı**'nı seçer. Kanala **Ürün Künyesi** sekmesi gelir; kanal yöneticisi
+ürünün bilgilerini orada doldurur:
+
+- Ürün adı ve adresi (tıklanan link `utm_source=buildshiprepeat&utm_medium=product` taşır)
+- Kısa ve uzun açıklama (markdown)
+- Ürün türü, aşama, stack
+- Aylık gelir (isteğe bağlı, boşsa görünmez)
+- Ekran görüntüleri
+- Haberler: her yeni haber kanala kart olarak duyurulur
+- Kuponlar: kod, açıklama, son gün; "Websitesinde de göster" işaretli olmayan
+  kupon yalnızca kanal üyelerine görünür, süresi geçen kupon gizlenir
+- Sosyal medya hesapları
+
+Künye kanal bilgi panelinde görünür. Her kayıtta **BSR Botu** kanala neyin
+değiştiğini yazar; gelir ve kupon kodları duyuruya yazılmaz.
+
+Gereken Tulpar özelliği: eklenti kanal tipleri (`channels:write`, `bot:post`),
+Tulpar `b1567` ve sonrası.
+
 ## Referanslı davet
 
 Yönetici olmayan bir üye birini davet etmek istediğinde yöneticiden onay ister.
@@ -21,7 +43,7 @@ Standart davet mekanizması değişmez: yöneticiler davet penceresini kullanmay
 eder, bu yol yalnızca üyelerin referanslı davetinin önünü açar.
 
 1. Üye bir kanalda `/davet` yazar, formu doldurur: ad, e-posta, kısa not.
-2. **Davet Botu** çalışma alanının yöneticilerine özelden yazar.
+2. **BSR Botu** çalışma alanının yöneticilerine özelden yazar.
 3. Bir yönetici herhangi bir kanalda `/davet onayla <no>` yazar. Eklenti onun adına
    tek kullanımlık, 7 gün geçerli bir davet oluşturur; link talep eden üyeye özelden
    gider. Diğer yöneticilerin mesajı "onaylandı" olarak güncellenir.

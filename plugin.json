@@ -1,8 +1,8 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.1.1",
-  "description": "Community profile fields for makers (monthly recurring revenue, active projects, shipped products) and referral invites: members ask, admins approve, the newcomer joins with a single-use link.",
+  "version": "1.2.0",
+  "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
   },
@@ -13,7 +13,9 @@
     "members:read",
     "channels:read",
     "bot:dm",
-    "invites:write"
+    "invites:write",
+    "channels:write",
+    "bot:post"
   ],
   "capabilities": {
     "profileFields": [
@@ -82,11 +84,434 @@
     ],
     "bot": {
       "displayName": {
-        "tr": "Davet Botu",
-        "en": "Invite Bot"
+        "tr": "BSR Botu",
+        "en": "BSR Bot"
       },
       "acceptsMessages": false
-    }
+    },
+    "channelTypes": [
+      {
+        "key": "product",
+        "label": {
+          "tr": "Ürün Kanalı",
+          "en": "Product channel"
+        },
+        "tabLabel": {
+          "tr": "Ürün Künyesi",
+          "en": "Product sheet"
+        },
+        "icon": "package",
+        "announceOnSave": true,
+        "fields": [
+          {
+            "key": "name",
+            "label": {
+              "tr": "Ürün adı",
+              "en": "Product name"
+            },
+            "type": "text",
+            "icon": "package",
+            "placeholder": "Tulpar"
+          },
+          {
+            "key": "url",
+            "label": {
+              "tr": "Ürün adresi",
+              "en": "Product URL"
+            },
+            "type": "url",
+            "icon": "globe",
+            "placeholder": "https://...",
+            "linkParams": {
+              "utm_source": "buildshiprepeat",
+              "utm_medium": "product"
+            }
+          },
+          {
+            "key": "short_description",
+            "label": {
+              "tr": "Kısa açıklama",
+              "en": "Short description"
+            },
+            "type": "markdown",
+            "maxLength": 280,
+            "description": {
+              "tr": "Ürünü bir iki cümleyle anlat. Websitesindeki kartta da bu görünür.",
+              "en": "One or two sentences. This is what the website card shows."
+            }
+          },
+          {
+            "key": "product_types",
+            "label": {
+              "tr": "Ürün türü",
+              "en": "Product type"
+            },
+            "type": "multi-select",
+            "maxItems": 4,
+            "options": [
+              {
+                "value": "saas",
+                "label": {
+                  "tr": "SaaS",
+                  "en": "SaaS"
+                }
+              },
+              {
+                "value": "mobile",
+                "label": {
+                  "tr": "Mobil uygulama",
+                  "en": "Mobile app"
+                }
+              },
+              {
+                "value": "desktop",
+                "label": {
+                  "tr": "Masaüstü",
+                  "en": "Desktop"
+                }
+              },
+              {
+                "value": "browser-extension",
+                "label": {
+                  "tr": "Tarayıcı eklentisi",
+                  "en": "Browser extension"
+                }
+              },
+              {
+                "value": "api",
+                "label": {
+                  "tr": "API",
+                  "en": "API"
+                }
+              },
+              {
+                "value": "open-source",
+                "label": {
+                  "tr": "Açık kaynak",
+                  "en": "Open source"
+                }
+              },
+              {
+                "value": "game",
+                "label": {
+                  "tr": "Oyun",
+                  "en": "Game"
+                }
+              },
+              {
+                "value": "content",
+                "label": {
+                  "tr": "İçerik / bülten",
+                  "en": "Content / newsletter"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "tr": "Diğer",
+                  "en": "Other"
+                }
+              }
+            ]
+          },
+          {
+            "key": "stage",
+            "label": {
+              "tr": "Aşama",
+              "en": "Stage"
+            },
+            "type": "select",
+            "icon": "activity",
+            "options": [
+              {
+                "value": "idea",
+                "label": {
+                  "tr": "Fikir",
+                  "en": "Idea"
+                }
+              },
+              {
+                "value": "building",
+                "label": {
+                  "tr": "Geliştiriliyor",
+                  "en": "Building"
+                }
+              },
+              {
+                "value": "beta",
+                "label": {
+                  "tr": "Beta",
+                  "en": "Beta"
+                }
+              },
+              {
+                "value": "live",
+                "label": {
+                  "tr": "Yayında",
+                  "en": "Live"
+                }
+              },
+              {
+                "value": "acquired",
+                "label": {
+                  "tr": "Satıldı",
+                  "en": "Acquired"
+                }
+              },
+              {
+                "value": "closed",
+                "label": {
+                  "tr": "Kapandı",
+                  "en": "Closed"
+                }
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "label": {
+              "tr": "Stack",
+              "en": "Stack"
+            },
+            "type": "tags",
+            "maxItems": 15,
+            "icon": "zap",
+            "description": {
+              "tr": "Kullandığın teknolojiler. Enter ya da virgülle ekle.",
+              "en": "Technologies you use. Add with Enter or a comma."
+            }
+          },
+          {
+            "key": "mrr",
+            "label": {
+              "tr": "Aylık gelir",
+              "en": "MRR"
+            },
+            "type": "currency",
+            "currency": "USD",
+            "icon": "trending-up",
+            "placeholder": "0",
+            "description": {
+              "tr": "İsteğe bağlı. Boş bırakırsan kimse görmez.",
+              "en": "Optional. Leave it empty and nobody sees it."
+            }
+          },
+          {
+            "key": "images",
+            "label": {
+              "tr": "Ekran görüntüleri",
+              "en": "Screenshots"
+            },
+            "type": "image-list",
+            "maxItems": 10
+          },
+          {
+            "key": "long_description",
+            "label": {
+              "tr": "Uzun açıklama",
+              "en": "Long description"
+            },
+            "type": "markdown",
+            "maxLength": 10000
+          },
+          {
+            "key": "news",
+            "label": {
+              "tr": "Haberler",
+              "en": "News"
+            },
+            "type": "group-list",
+            "maxItems": 50,
+            "icon": "calendar",
+            "announce": {
+              "title": "title",
+              "body": "body",
+              "link": "link"
+            },
+            "fields": [
+              {
+                "key": "title",
+                "label": {
+                  "tr": "Başlık",
+                  "en": "Title"
+                },
+                "type": "text",
+                "required": true
+              },
+              {
+                "key": "date",
+                "label": {
+                  "tr": "Tarih",
+                  "en": "Date"
+                },
+                "type": "date",
+                "default": "today"
+              },
+              {
+                "key": "body",
+                "label": {
+                  "tr": "İçerik",
+                  "en": "Body"
+                },
+                "type": "markdown",
+                "maxLength": 2000
+              },
+              {
+                "key": "image",
+                "label": {
+                  "tr": "Resim",
+                  "en": "Image"
+                },
+                "type": "image"
+              },
+              {
+                "key": "link",
+                "label": {
+                  "tr": "Bağlantı",
+                  "en": "Link"
+                },
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "key": "coupons",
+            "label": {
+              "tr": "Kuponlar",
+              "en": "Coupons"
+            },
+            "type": "group-list",
+            "maxItems": 20,
+            "icon": "star",
+            "visibilityField": "public",
+            "expiresField": "expires_at",
+            "fields": [
+              {
+                "key": "code",
+                "label": {
+                  "tr": "Kod",
+                  "en": "Code"
+                },
+                "type": "text",
+                "required": true
+              },
+              {
+                "key": "description",
+                "label": {
+                  "tr": "Açıklama",
+                  "en": "Description"
+                },
+                "type": "text",
+                "placeholder": "20%"
+              },
+              {
+                "key": "expires_at",
+                "label": {
+                  "tr": "Son gün",
+                  "en": "Expires on"
+                },
+                "type": "date"
+              },
+              {
+                "key": "public",
+                "label": {
+                  "tr": "Websitesinde de göster",
+                  "en": "Also show on the website"
+                },
+                "type": "boolean"
+              }
+            ]
+          },
+          {
+            "key": "socials",
+            "label": {
+              "tr": "Sosyal medya",
+              "en": "Social media"
+            },
+            "type": "group-list",
+            "maxItems": 10,
+            "icon": "users",
+            "fields": [
+              {
+                "key": "platform",
+                "label": {
+                  "tr": "Platform",
+                  "en": "Platform"
+                },
+                "type": "select",
+                "options": [
+                  {
+                    "value": "x",
+                    "label": {
+                      "tr": "X",
+                      "en": "X"
+                    }
+                  },
+                  {
+                    "value": "linkedin",
+                    "label": {
+                      "tr": "LinkedIn",
+                      "en": "LinkedIn"
+                    }
+                  },
+                  {
+                    "value": "instagram",
+                    "label": {
+                      "tr": "Instagram",
+                      "en": "Instagram"
+                    }
+                  },
+                  {
+                    "value": "youtube",
+                    "label": {
+                      "tr": "YouTube",
+                      "en": "YouTube"
+                    }
+                  },
+                  {
+                    "value": "github",
+                    "label": {
+                      "tr": "GitHub",
+                      "en": "GitHub"
+                    }
+                  },
+                  {
+                    "value": "producthunt",
+                    "label": {
+                      "tr": "Product Hunt",
+                      "en": "Product Hunt"
+                    }
+                  },
+                  {
+                    "value": "discord",
+                    "label": {
+                      "tr": "Discord",
+                      "en": "Discord"
+                    }
+                  },
+                  {
+                    "value": "other",
+                    "label": {
+                      "tr": "Diğer",
+                      "en": "Other"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "url",
+                "label": {
+                  "tr": "Adres",
+                  "en": "URL"
+                },
+                "type": "url",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "settings": [
     {
