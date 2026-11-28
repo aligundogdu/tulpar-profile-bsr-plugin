@@ -1,7 +1,7 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
@@ -102,6 +102,16 @@
         },
         "icon": "package",
         "announceOnSave": true,
+        "directory": {
+          "label": {
+            "tr": "Vitrin",
+            "en": "Showcase"
+          },
+          "icon": "package",
+          "title": "name",
+          "summary": "short_description",
+          "badge": "stage"
+        },
         "fields": [
           {
             "key": "name",

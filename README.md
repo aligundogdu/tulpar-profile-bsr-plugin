@@ -30,11 +30,12 @@ görünmez, yani kimse gelirini paylaşmak zorunda değil.
   kupon yalnızca kanal üyelerine görünür, süresi geçen kupon gizlenir
 - Sosyal medya hesapları
 
-Künye kanal bilgi panelinde görünür. Her kayıtta **BSR Botu** kanala neyin
+Künye kanal bilgi panelinde görünür. Bütün ürün kanalları Paneller'deki **Vitrin**'de
+alfabetik sırayla listelenir; listede şart yok, kanal ürün kanalı yapıldığı gün görünür. Her kayıtta **BSR Botu** kanala neyin
 değiştiğini yazar; gelir ve kupon kodları duyuruya yazılmaz.
 
 Gereken Tulpar özelliği: eklenti kanal tipleri (`channels:write`, `bot:post`),
-Tulpar `b1567` ve sonrası.
+Tulpar `b1567` ve sonrası; Vitrin için kanal listeleri (`directory`) olan sürüm.
 
 ## Referanslı davet
 
