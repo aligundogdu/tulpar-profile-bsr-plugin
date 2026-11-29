@@ -1,7 +1,7 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
@@ -115,6 +115,18 @@
         "publishField": "website_publish",
         "noviceDays": 14,
         "responsibleProfile": "website",
+        "listingRules": {
+          "waitDays": 14,
+          "minContributors": 2,
+          "quietDays": 90,
+          "stageField": "stage",
+          "stages": [
+            "beta",
+            "live",
+            "acquired",
+            "closed"
+          ]
+        },
         "fields": [
           {
             "key": "name",
