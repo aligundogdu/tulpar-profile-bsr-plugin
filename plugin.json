@@ -1,7 +1,7 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
@@ -112,6 +112,9 @@
           "summary": "short_description",
           "badge": "stage"
         },
+        "publishField": "website_publish",
+        "noviceDays": 14,
+        "responsibleProfile": "website",
         "fields": [
           {
             "key": "name",
@@ -420,7 +423,8 @@
                   "tr": "Son gün",
                   "en": "Expires on"
                 },
-                "type": "date"
+                "type": "date",
+                "required": true
               },
               {
                 "key": "public",
@@ -433,10 +437,169 @@
             ]
           },
           {
+            "key": "website_publish",
+            "type": "boolean",
+            "label": {
+              "tr": "Websitesinde yayınla",
+              "en": "Publish on the website"
+            },
+            "description": {
+              "tr": "Açıksa ürün, şartları sağladığında topluluk sitesinde listelenir.",
+              "en": "When on, the product is listed on the community site once it meets the rules."
+            }
+          },
+          {
             "key": "socials",
             "label": {
               "tr": "Sosyal medya",
               "en": "Social media"
+            },
+            "type": "group-list",
+            "maxItems": 10,
+            "icon": "users",
+            "fields": [
+              {
+                "key": "platform",
+                "label": {
+                  "tr": "Platform",
+                  "en": "Platform"
+                },
+                "type": "select",
+                "options": [
+                  {
+                    "value": "x",
+                    "label": {
+                      "tr": "X",
+                      "en": "X"
+                    }
+                  },
+                  {
+                    "value": "linkedin",
+                    "label": {
+                      "tr": "LinkedIn",
+                      "en": "LinkedIn"
+                    }
+                  },
+                  {
+                    "value": "instagram",
+                    "label": {
+                      "tr": "Instagram",
+                      "en": "Instagram"
+                    }
+                  },
+                  {
+                    "value": "youtube",
+                    "label": {
+                      "tr": "YouTube",
+                      "en": "YouTube"
+                    }
+                  },
+                  {
+                    "value": "github",
+                    "label": {
+                      "tr": "GitHub",
+                      "en": "GitHub"
+                    }
+                  },
+                  {
+                    "value": "producthunt",
+                    "label": {
+                      "tr": "Product Hunt",
+                      "en": "Product Hunt"
+                    }
+                  },
+                  {
+                    "value": "discord",
+                    "label": {
+                      "tr": "Discord",
+                      "en": "Discord"
+                    }
+                  },
+                  {
+                    "value": "other",
+                    "label": {
+                      "tr": "Diğer",
+                      "en": "Other"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "url",
+                "label": {
+                  "tr": "Adres",
+                  "en": "URL"
+                },
+                "type": "url",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "profileSheets": [
+      {
+        "key": "website",
+        "label": {
+          "tr": "Web sitesi profili",
+          "en": "Website profile"
+        },
+        "icon": "globe",
+        "publishField": "website_visible",
+        "displayNameField": "display_name",
+        "photoField": "photo",
+        "fields": [
+          {
+            "key": "website_visible",
+            "type": "boolean",
+            "label": {
+              "tr": "Web sitesinde adımla görün",
+              "en": "Show my name on the website"
+            },
+            "description": {
+              "tr": "Kapalıyken sitede adın geçmez, ürünlerinde \"Oba üyesi\" yazar.",
+              "en": "When off, your name is not shown; your products say \"Oba member\"."
+            }
+          },
+          {
+            "key": "display_name",
+            "type": "text",
+            "label": {
+              "tr": "Sitede görünen ad",
+              "en": "Name on the website"
+            },
+            "description": {
+              "tr": "Boşsa Tulpar'daki adın kullanılır.",
+              "en": "Leave empty to use your Tulpar name."
+            }
+          },
+          {
+            "key": "photo",
+            "type": "image",
+            "label": {
+              "tr": "Fotoğraf",
+              "en": "Photo"
+            },
+            "description": {
+              "tr": "Boşsa Tulpar avatarın kullanılır.",
+              "en": "Leave empty to use your Tulpar avatar."
+            }
+          },
+          {
+            "key": "bio",
+            "type": "markdown",
+            "maxLength": 280,
+            "label": {
+              "tr": "Kısa tanıtım",
+              "en": "Short bio"
+            }
+          },
+          {
+            "key": "socials",
+            "label": {
+              "tr": "Bağlantılar",
+              "en": "Links"
             },
             "type": "group-list",
             "maxItems": 10,
