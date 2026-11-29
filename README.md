@@ -29,7 +29,11 @@ görünmez, yani kimse gelirini paylaşmak zorunda değil.
 - Kuponlar: kod, açıklama, son gün (zorunlu); "Websitesinde de göster" işaretli olmayan
   kupon yalnızca kanal üyelerine görünür, süresi geçen kupon gizlenir
 - Websitesinde yayınla: açıksa ürün, şartları sağladığında oba.land'de listelenir
-  (kapalıyken ürün siteye hiç gitmez)
+  (kapalıyken ürün siteye hiç gitmez). Kutunun altında neyin eksik olduğu yazar.
+  Şartlar (`listingRules`): ürün kanalı yapıldıktan 14 gün sonra, aşama Beta, Yayında,
+  Satıldı ya da Kapandı, son 90 günde sorumlu dışında en az 2 kişi kanala yazmış,
+  sorumlu son 90 günde kanala yazmış ya da künyeyi kaydetmiş. Site aynı kuralları
+  Tulpar'dan okur; kuralı değiştirmek için eklentinin yeni sürümü yeter.
 - Sosyal medya hesapları
 
 Künye kanal bilgi panelinde görünür. Bütün ürün kanalları Paneller'deki **Vitrin**'de
