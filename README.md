@@ -26,16 +26,33 @@ görünmez, yani kimse gelirini paylaşmak zorunda değil.
 - Aylık gelir (isteğe bağlı, boşsa görünmez)
 - Ekran görüntüleri
 - Haberler: her yeni haber kanala kart olarak duyurulur
-- Kuponlar: kod, açıklama, son gün; "Websitesinde de göster" işaretli olmayan
+- Kuponlar: kod, açıklama, son gün (zorunlu); "Websitesinde de göster" işaretli olmayan
   kupon yalnızca kanal üyelerine görünür, süresi geçen kupon gizlenir
+- Websitesinde yayınla: açıksa ürün, şartları sağladığında oba.land'de listelenir
+  (kapalıyken ürün siteye hiç gitmez)
 - Sosyal medya hesapları
 
 Künye kanal bilgi panelinde görünür. Bütün ürün kanalları Paneller'deki **Vitrin**'de
 alfabetik sırayla listelenir; listede şart yok, kanal ürün kanalı yapıldığı gün görünür. Her kayıtta **BSR Botu** kanala neyin
 değiştiğini yazar; gelir ve kupon kodları duyuruya yazılmaz.
 
+Kanal tipi atanırken yönetici, kanal sorumlusunun kaç gün önce katıldığını görür;
+14 günden yeniyse "acemilik" uyarısı çıkar (seçim engellenmez).
+
 Gereken Tulpar özelliği: eklenti kanal tipleri (`channels:write`, `bot:post`),
-Tulpar `b1567` ve sonrası; Vitrin için kanal listeleri (`directory`) olan sürüm.
+Tulpar `b1567` ve sonrası; Vitrin için kanal listeleri (`directory`) olan sürüm;
+1.4.0 için yayın onayı ve listeleme verisi olan sürüm (`publishField`, `noviceDays`,
+`responsibleProfile`, Tulpar #435).
+
+## Web sitesi profili
+
+Her üye ayarlarında **Web sitesi profili** sekmesini görür: sitede adıyla görünüp
+görünmeyeceği (varsayılan kapalı), sitede görünecek ad ve fotoğraf (boşsa Tulpar'daki),
+kısa tanıtım ve bağlantılar. Kapalıyken üye sitede hiç yer almaz; sorumlusu olduğu
+ürünlerde "Oba üyesi" yazar.
+
+Gereken Tulpar özelliği: profil künyeleri (`capabilities.profileSheets`, `profile:write`),
+Tulpar #434.
 
 ## Referanslı davet
 
