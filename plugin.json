@@ -1,7 +1,7 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
@@ -707,6 +707,7 @@
       "required": false
     }
   ],
+  "runtime": { "type": "stdio", "php": { "entrypoint": "src/Plugin.php" } },
   "backend": {
     "entrypoint": "src/Plugin.php"
   }
