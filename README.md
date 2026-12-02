@@ -34,7 +34,10 @@ görünmez, yani kimse gelirini paylaşmak zorunda değil.
   Satıldı ya da Kapandı, son 90 günde sorumlu dışında en az 2 kişi kanala yazmış,
   sorumlu son 90 günde kanala yazmış ya da künyeyi kaydetmiş. Site aynı kuralları
   Tulpar'dan okur; kuralı değiştirmek için eklentinin yeni sürümü yeter.
-- Sosyal medya hesapları
+- Sosyal medya hesapları: platform seçilir, kullanıcı adı yazılır (`@ali`, LinkedIn şirket
+  sayfası için `company/acme`, Discord için davet kodu); tam adresi Tulpar kurar, adres
+  yapıştırmak da olur. Saklanan ve siteye giden değer yine tam adres; eski kayıtlar değişmez.
+  Bu, Tulpar #481 ve sonrasını ister; eski sunucuda alan eskisi gibi adres ister.
 
 Künye kanal bilgi panelinde görünür. Bütün ürün kanalları Paneller'deki **Vitrin**'de
 alfabetik sırayla listelenir; listede şart yok, kanal ürün kanalı yapıldığı gün görünür. Her kayıtta **BSR Botu** kanala neyin

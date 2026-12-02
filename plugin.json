@@ -1,7 +1,7 @@
 {
   "id": "dev.bsr.profile",
   "name": "Build Ship Repeat",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Community features for makers: profile fields (monthly recurring revenue, active projects, shipped products), referral invites, and product channels with a product sheet that is announced in the channel on every update.",
   "author": {
     "name": "Build Ship Repeat"
@@ -480,6 +480,8 @@
                 "options": [
                   {
                     "value": "x",
+                    "urlTemplate": "https://x.com/{handle}",
+                    "prefix": "@",
                     "label": {
                       "tr": "X",
                       "en": "X"
@@ -487,6 +489,7 @@
                   },
                   {
                     "value": "linkedin",
+                    "urlTemplate": "https://www.linkedin.com/in/{handle}",
                     "label": {
                       "tr": "LinkedIn",
                       "en": "LinkedIn"
@@ -494,6 +497,8 @@
                   },
                   {
                     "value": "instagram",
+                    "urlTemplate": "https://www.instagram.com/{handle}",
+                    "prefix": "@",
                     "label": {
                       "tr": "Instagram",
                       "en": "Instagram"
@@ -501,6 +506,7 @@
                   },
                   {
                     "value": "youtube",
+                    "urlTemplate": "https://www.youtube.com/@{handle}",
                     "label": {
                       "tr": "YouTube",
                       "en": "YouTube"
@@ -508,6 +514,7 @@
                   },
                   {
                     "value": "github",
+                    "urlTemplate": "https://github.com/{handle}",
                     "label": {
                       "tr": "GitHub",
                       "en": "GitHub"
@@ -515,6 +522,7 @@
                   },
                   {
                     "value": "producthunt",
+                    "urlTemplate": "https://www.producthunt.com/@{handle}",
                     "label": {
                       "tr": "Product Hunt",
                       "en": "Product Hunt"
@@ -522,6 +530,7 @@
                   },
                   {
                     "value": "discord",
+                    "urlTemplate": "https://discord.gg/{handle}",
                     "label": {
                       "tr": "Discord",
                       "en": "Discord"
@@ -539,11 +548,16 @@
               {
                 "key": "url",
                 "label": {
-                  "tr": "Adres",
-                  "en": "URL"
+                  "tr": "Hesap",
+                  "en": "Account"
+                },
+                "description": {
+                  "tr": "Kullanıcı adını yaz ya da adresi yapıştır. LinkedIn şirket sayfası için company/ad, Discord için davet kodu.",
+                  "en": "Type the username or paste the address. For a LinkedIn company page use company/name, for Discord the invite code."
                 },
                 "type": "url",
-                "required": true
+                "required": true,
+                "platformField": "platform"
               }
             ]
           }
@@ -627,6 +641,8 @@
                 "options": [
                   {
                     "value": "x",
+                    "urlTemplate": "https://x.com/{handle}",
+                    "prefix": "@",
                     "label": {
                       "tr": "X",
                       "en": "X"
@@ -634,6 +650,7 @@
                   },
                   {
                     "value": "linkedin",
+                    "urlTemplate": "https://www.linkedin.com/in/{handle}",
                     "label": {
                       "tr": "LinkedIn",
                       "en": "LinkedIn"
@@ -641,6 +658,8 @@
                   },
                   {
                     "value": "instagram",
+                    "urlTemplate": "https://www.instagram.com/{handle}",
+                    "prefix": "@",
                     "label": {
                       "tr": "Instagram",
                       "en": "Instagram"
@@ -648,6 +667,7 @@
                   },
                   {
                     "value": "youtube",
+                    "urlTemplate": "https://www.youtube.com/@{handle}",
                     "label": {
                       "tr": "YouTube",
                       "en": "YouTube"
@@ -655,6 +675,7 @@
                   },
                   {
                     "value": "github",
+                    "urlTemplate": "https://github.com/{handle}",
                     "label": {
                       "tr": "GitHub",
                       "en": "GitHub"
@@ -662,6 +683,7 @@
                   },
                   {
                     "value": "producthunt",
+                    "urlTemplate": "https://www.producthunt.com/@{handle}",
                     "label": {
                       "tr": "Product Hunt",
                       "en": "Product Hunt"
@@ -669,6 +691,7 @@
                   },
                   {
                     "value": "discord",
+                    "urlTemplate": "https://discord.gg/{handle}",
                     "label": {
                       "tr": "Discord",
                       "en": "Discord"
@@ -686,11 +709,16 @@
               {
                 "key": "url",
                 "label": {
-                  "tr": "Adres",
-                  "en": "URL"
+                  "tr": "Hesap",
+                  "en": "Account"
+                },
+                "description": {
+                  "tr": "Kullanıcı adını yaz ya da adresi yapıştır. LinkedIn şirket sayfası için company/ad, Discord için davet kodu.",
+                  "en": "Type the username or paste the address. For a LinkedIn company page use company/name, for Discord the invite code."
                 },
                 "type": "url",
-                "required": true
+                "required": true,
+                "platformField": "platform"
               }
             ]
           }
